@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiagnomiX AI | Intelligent Healthcare</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <style>
+    :root {
+      --primary-color: #0d47a1; 
+      --secondary-color: #00bcd4; 
+      --accent-color: #ff6f00; 
+      --light-bg: #f4f7f6;
+      --text-dark: #2c3e50;
+      --dark-blue: #0a2540;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      font-size: 18px; 
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      background: linear-gradient(90deg, var(--dark-blue) 0%, var(--primary-color) 100%);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1rem 1rem !important;
+    }
+
+    nav .navbar-brand {
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+
+    nav .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-weight: 500;
+      font-size: 18px;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav .nav-link:hover, nav .nav-link.active {
+      color: #fff !important;
+    }
+    
+    .dropdown-menu .dropdown-item {
+        font-size: 16px;
+        color: var(--text-dark) !important; 
+        padding: 10px 20px;
+    }
+    
+    .dropdown-menu .dropdown-item:hover {
+        background-color: var(--secondary-color);
+        color: white !important;
+    }
+
+    /* --- Hero Section --- */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(135deg, rgba(13, 71, 161, 0.9), rgba(0, 188, 212, 0.7)), url('../static/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      margin-bottom: 2rem;
+    }
+
+    .hero-logo {
+      max-width: 220px;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtext {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.95);
+      max-width: 900px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    .btn-custom-cta {
+      background-color: white;
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 15px 45px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-custom-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      color: var(--primary-color);
+    }
+
+    /* --- Stats Section --- */
+    .stats-section {
+        background-color: white;
+        padding: 40px 0;
+        margin-top: -80px; /* Overlap effect */
+        position: relative;
+        z-index: 10;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 4rem;
+    }
+
+    .stat-item h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0;
+    }
+
+    .stat-item p {
+        color: #7f8c8d;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    /* --- Section Headers --- */
+    .section-header {
+      position: relative;
+      margin-bottom: 3.5rem;
+      margin-top: 2.5rem;
+    }
+    
+    .section-header h2, .section-header h3 {
+      color: var(--primary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+    
+    .section-header::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 5px;
+      background: var(--secondary-color);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- Feature Cards --- */
+    .feature-card {
+      background: white;
+      border: none;
+      border-radius: 16px;
+      padding: 35px 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      height: 100%;
+      border-bottom: 4px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border-bottom: 4px solid var(--secondary-color);
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+    
+    .feature-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 18px;
+    }
+
+    /* --- How It Works --- */
+    .process-step {
+        text-align: center;
+        padding: 20px;
+    }
+    .process-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(13, 71, 161, 0.1);
+        color: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        transition: 0.3s;
+    }
+    .process-step:hover .process-icon {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    /* --- Why Choose Us --- */
+    .benefit-section {
+        background-color: #e3f2fd;
+        padding: 5rem 0;
+        clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+    }
+
+    /* --- Content Rows --- */
+    .content-row {
+      padding: 4rem 0;
+    }
+    
+    .content-img {
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+    
+    .content-img:hover {
+      transform: scale(1.02);
+    }
+
+    /* --- Tech Stack --- */
+    .tech-badge {
+        background: white;
+        border: 1px solid #e0e0e0;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        color: #555;
+        margin: 5px;
+        display: inline-block;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: var(--dark-blue);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 0;
+      margin-top: 60px;
+      font-size: 1.1rem;
+    }
+    
+    footer h5 {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    footer a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    footer a:hover {
+        color: var(--secondary-color);
+        padding-left: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        DiagnomiX AI
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+          
+          <li class="nav-item">
+            <a class="nav-link active" href="/">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="diseaseDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Disease Detection
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="diseaseDropdown">
+              <li><a class="dropdown-item" href="/covid">Covid-19</a></li>
+              <li><a class="dropdown-item" href="/braintumor">Brain Tumor</a></li>
+              <li><a class="dropdown-item" href="/alzheimer">Alzheimer</a></li>
+              <li><a class="dropdown-item" href="/pneumonia">Pneumonia</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="http://localhost/DiagnomiX-AI/login.php">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-light ms-3 rounded-pill px-4" href="http://localhost/DiagnomiX-AI/signup.php" style="font-weight: 500;">Register</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section text-center text-white">
+    <div class="container" data-aos="zoom-in" data-aos-duration="1000">
+      
+      <img src="../static/Diagnomix.png" alt="DiagnomiX Logo" class="hero-logo img-fluid">
+
+      <h1 class="hero-title">DiagnomiX AI</h1>
+      <p class="hero-subtext">
+        The Future of Diagnostic Medicine.
+        Leveraging advanced Deep Learning algorithms to detect pathologies with unprecedented accuracy and speed.
+      </p>
+      <div class="mt-4">
+        <a href="#features" class="btn btn-custom-cta">Start Diagnosis</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+      <div class="stats-section text-center">
+          <div class="row">
+              <div class="col-md-3 stat-item border-end">
+                  <h3>90%+</h3>
+                  <p>Model Accuracy</p>
+              </div>
+              <div class="col-md-3 stat-item border-end">
+                  <h3>4</h3>
+                  <p>Diseases Covered</p>
+              </div>
+              <div class="col-md-3 stat-item border-end">
+                  <h3> Fastest </h3>
+                  <p>Analysis Speed</p>
+              </div>
+              <div class="col-md-3 stat-item">
+                  <h3>10k+</h3>
+                  <p>Images Trained</p>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="container"> 
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <p class="section-desc text-center mb-5">
+              <b>DiagnomiX AI</b> is a comprehensive medical support system. We bridge the gap between complex medical imaging and clinical decision-making. By integrating state-of-the-art architectures like ResNet, VGG19, and Custom CNNs, we empower radiologists and doctors to catch critical conditions early.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-header text-center">
+        <h2>Intelligent Disease Detection</h2>
+    </div>
+
+    <div class="row g-4 mb-5" id="features">
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card text-center h-100" data-aos="fade-up" data-aos-delay="0">
+          <a href="./covid" class="text-decoration-none">
+             <img src="../static/icons/covid.jpg" alt="Covid Icon">
+             <h3>Covid Detection</h3>
+          </a>
+          <p class="text-muted">Analyzes Chest X-rays to distinguish between Viral Pneumonia, COVID-19, and healthy lungs using Transfer Learning.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card text-center h-100" data-aos="fade-up" data-aos-delay="100">
+          <a href="./braintumor" class="text-decoration-none">
+            <img src="../static/icons/braintumor.png" alt="Brain Tumor Icon">
+            <h3>Brain Tumor</h3>
+          </a>
+          <p class="text-muted">Uses MRI segmentation to locate gliomas, meningiomas, and pituitary tumors with pixel-perfect precision.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card text-center h-100" data-aos="fade-up" data-aos-delay="200">
+            <a href="./alzheimer" class="text-decoration-none">
+                <img src="../static/icons/alzheimer.png" alt="Alzheimer Icon">
+                <h3>Alzheimer</h3>
+            </a>
+          <p class="text-muted">Detects early signs of dementia (Very Mild to Moderate) by analyzing structural changes in MRI scans.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card text-center h-100" data-aos="fade-up" data-aos-delay="300">
+            <a href="./pneumonia" class="text-decoration-none">
+                <img src="../static/icons/pneumonia.png" alt="Pneumonia Icon">
+                <h3>Pneumonia</h3>
+            </a>
+          <p class="text-muted">Rapidly identifies bacterial and viral pneumonia opacities in X-ray imaging to assist urgent care.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-header text-center mt-5">
+        <h3>How It Works</h3>
+        <p class="text-muted mt-2">Seamless diagnosis in four simple steps</p>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-3 process-step" data-aos="fade-right" data-aos-delay="0">
+            <div class="process-icon"><i class="fas fa-user-plus"></i></div>
+            <h5>1. Register</h5>
+            <p class="small text-muted">Create a secure account to manage patient history.</p>
+        </div>
+        <div class="col-md-3 process-step" data-aos="fade-right" data-aos-delay="100">
+            <div class="process-icon"><i class="fas fa-file-upload"></i></div>
+            <h5>2. Upload Scan</h5>
+            <p class="small text-muted">Upload an X-ray or MRI (JPG/PNG) securely.</p>
+        </div>
+        <div class="col-md-3 process-step" data-aos="fade-right" data-aos-delay="200">
+            <div class="process-icon"><i class="fas fa-microchip"></i></div>
+            <h5>3. AI Analysis</h5>
+            <p class="small text-muted">Our Deep Learning models process the image instantly.</p>
+        </div>
+        <div class="col-md-3 process-step" data-aos="fade-right" data-aos-delay="300">
+            <div class="process-icon"><i class="fas fa-file-medical-alt"></i></div>
+            <h5>4. Get Report</h5>
+            <p class="small text-muted">Receive a detailed diagnosis.</p>
+        </div>
+    </div>
+
+    <div class="row content-row align-items-center">
+      <div class="col-lg-7 pe-lg-5" data-aos="fade-right">
+        <div class="section-header text-start">
+            <h3 class="mb-3">Natural Language Processing</h3>
+        </div>
+        <p class="lead text-secondary">Analyzing clinical data beyond the image.</p>
+        <p>
+          Medical data isn't just pixels; it's words, notes, and history. NLP allows machines to understand and interpret human language. In healthcare, NLP helps analyze clinical documentation, providing deeper insights into patient care.
+        </p>
+        <ul class="list-unstyled mt-4">
+            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <b>Text Mining:</b> Extracting symptoms from unstructured reports.</li>
+            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <b>Context Analysis:</b> Understanding patient emotion and urgency.</li>
+            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> <b>Transcription:</b> Automated speech-to-text for doctors.</li>
+        </ul>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+        <img src="../static/nlp.jpg" class="img-fluid content-img" alt="NLP in Healthcare">
+      </div>
+    </div>
+
+  </div> <div class="benefit-section">
+      <div class="container">
+          <div class="section-header text-center">
+              <h3>Why Choose DiagnomiX?</h3>
+          </div>
+          <div class="row g-4 text-center">
+              <div class="col-md-4" data-aos="zoom-in">
+                  <i class="fas fa-lock fa-3x text-primary mb-3"></i>
+                  <h4>Data Privacy</h4>
+                  <p class="text-muted">We adhere to strict data protocols. Patient scans are processed securely and never shared with third parties.</p>
+              </div>
+              <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                  <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                  <h4>Real-Time Results</h4>
+                  <p class="text-muted">Why wait days for a report? Our optimized cloud GPUs deliver diagnostic results in under 5 seconds.</p>
+              </div>
+              <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                  <i class="fas fa-user-md fa-3x text-success mb-3"></i>
+                  <h4>Clinical Support</h4>
+                  <p class="text-muted">Designed as a "Second Opinion" tool to reduce human error and fatigue in high-volume hospital settings.</p>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="container mt-5">
+    
+    <div class="row content-row align-items-center flex-row-reverse">
+      <div class="col-lg-7 ps-lg-5" data-aos="fade-left">
+        <div class="section-header text-start">
+            <h3 class="mb-3">AI in Healthcare</h3>
+        </div>
+        <p>
+            AI technologies are redefining the future of healthcare by enhancing diagnostic precision and predicting medical risks. Through real-time data processing and advanced predictive modeling, AI supports clinical decisions and improves patient outcomes.
+        </p>
+        
+        <div class="my-4 p-3 bg-white rounded shadow-sm text-center">
+            Input Data -> Preprocessing -> CNN Layers -> Classification -> Diagnosis
+        </div>
+
+        <p>
+            While AI excels in specialized diagnostic tasks, ethical considerations and clinical validation remain essential for widespread adoption. We ensure human-in-the-loop verification for critical cases.
+        </p>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-right">
+        <img src="../static/healthcure.png" class="img-fluid content-img" alt="AI Healthcare">
+      </div>
+    </div>
+
+    <div class="text-center my-5" data-aos="fade-up">
+        <h4 class="mb-3 text-muted">Powered By Advanced Technology</h4>
+        <div>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">TensorFlow</span>
+            <span class="tech-badge">Keras</span>
+            <span class="tech-badge">OpenCV</span>
+            <span class="tech-badge">Flask</span>
+            <span class="tech-badge">Bootstrap 5</span>
+        </div>
+    </div>
+
+    <div class="row content-row align-items-center">
+      <div class="col-lg-7 pe-lg-5" data-aos="fade-right">
+        <div class="section-header text-start">
+            <h3 class="mb-3">Machine Learning Foundation</h3>
+        </div>
+        <p>
+            Machine Learning forms the backbone of intelligent healthcare. Through supervised and unsupervised learning, ML models identify disease patterns and detect anomalies with high accuracy.
+        </p>
+        <p>
+            ML-powered precision medicine enables treatment personalization by analyzing genetic factors and clinical history, transforming raw medical data into actionable insights.
+        </p>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+        <img src="../static/ml.png" class="img-fluid content-img" alt="Machine Learning">
+      </div>
+    </div>
+
+    <div class="text-center py-5">
+        <h2 class="mb-4">Ready to experience the future?</h2>
+        <a href="http://localhost/DiagnomiX-AI/signup.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow">Create Free Account</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5>DiagnomiX AI</h5>
+                <p>
+                    Pioneering the future of healthcare through advanced Artificial Intelligence. 
+                    We provide accurate, real-time analysis of medical imaging to assist professionals in early disease diagnosis.
+                </p>
+                <div class="social-icons mt-3">
+                    <a href="#"><i class="fab fa-facebook-f me-3"></i></a>
+                    <a href="#"><i class="fab fa-twitter me-3"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in me-3"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 offset-lg-1 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="/">Home</a></li>
+                    <li class="mb-2"><a href="/covid">Covid Detection</a></li>
+                    <li class="mb-2"><a href="/braintumor">Brain Tumor</a></li>
+                    <li class="mb-2"><a href="/alzheimer">Alzheimer</a></li>
+                    <li class="mb-2"><a href="/pneumonia">Pneumonia</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 mb-4">
+                <h5>Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-info"></i> Superior University, Lahore</li>
+                    <li class="mb-2"><i class="fas fa-envelope me-2 text-info"></i> support@diagnomix.ai</li>
+                    <li class="mb-2"><i class="fas fa-phone-alt me-2 text-info"></i> +92 42 111 00 00</li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-2 mb-4">
+                <h5>Legal</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                    <li class="mb-2"><a href="#">Terms of Use</a></li>
+                    <li class="mb-2"><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center mt-4 border-top pt-4" style="border-color: rgba(255,255,255,0.1) !important;">
+            <p class="mb-0">&copy; 2025 <b>DiagnomiX AI</b>. All Rights Reserved. <br> <span class="text-muted small">Powered by Deep Learning & Medical Intelligence.</span></p>
+        </div>
+    </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+      AOS.init({
+          once: true, 
+          offset: 100,
+          duration: 800
+      });
+  </script>
+</body>
+</html>
